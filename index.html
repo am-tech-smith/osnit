@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive OSINT Resource Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+        
+        /* Accordion styles */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .accordion-button svg {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-button.open svg {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gray-800/50 backdrop-blur-sm sticky top-0 z-50 border-b border-gray-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white nav-link" data-target="home">OSINT<span class="text-sky-400">.pro</span></a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition" data-target="home">Home</a>
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition" data-target="dorking">Dorking Workbench</a>
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition" data-target="resources">OSINT Resources</a>
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition" data-target="breaches">Data Breaches</a>
+                <a href="#" class="nav-link text-gray-300 hover:text-sky-400 transition" data-target="blog">Blog</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#" class="block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700 nav-link" data-target="home">Home</a>
+            <a href="#" class="block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700 nav-link" data-target="dorking">Dorking Workbench</a>
+            <a href="#" class="block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700 nav-link" data-target="resources">OSINT Resources</a>
+            <a href="#" class="block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700 nav-link" data-target="breaches">Data Breaches</a>
+            <a href="#" class="block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700 nav-link" data-target="blog">Blog</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container mx-auto px-6 py-24 text-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight">
+                    Interactive OSINT<br><span class="text-sky-400">Resource Hub</span>
+                </h1>
+                <p class="mt-6 text-lg text-gray-400 max-w-3xl mx-auto">
+                    An evolving collection of professional tools, techniques, and guides for Open Source Intelligence. Explore interactive resources and follow the blog series.
+                </p>
+                <div class="mt-10 flex flex-wrap justify-center gap-4">
+                    <a href="#" class="bg-sky-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-sky-600 transition text-lg nav-link" data-target="dorking">Try the Dorking Workbench</a>
+                    <a href="#" class="bg-gray-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-600 transition text-lg nav-link" data-target="resources">Explore OSINT Resources</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Dorking Section -->
+        <section id="dorking" class="section">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">Dorking Workbench</h2>
+                    <p class="mt-4 text-gray-400">Combine multiple operators to build complex queries.</p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-lg border border-gray-700 max-w-5xl mx-auto">
+                    <!-- Preset Templates -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold text-sky-400 mb-4">General Presets:</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="dork-preset-btn bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="login">Find Login Pages</button>
+                            <button class="dork-preset-btn bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="dir">Directory Listings</button>
+                            <button class="dork-preset-btn bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="files">Exposed Documents</button>
+                            <button class="dork-preset-btn bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="db">Database Files</button>
+                            <button class="dork-preset-btn bg-gray-700 hover:bg-gray-600 text-gray-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="logs">Log Files</button>
+                        </div>
+                    </div>
+                     <div class="mb-8">
+                        <h3 class="text-lg font-bold text-sky-400 mb-4">High-Value Presets (use with a company name in Keywords):</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="dork-preset-btn bg-rose-700/50 hover:bg-rose-600/50 text-rose-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="linkedin">LinkedIn Emails</button>
+                            <button class="dork-preset-btn bg-rose-700/50 hover:bg-rose-600/50 text-rose-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="github">GitHub Secrets</button>
+                            <button class="dork-preset-btn bg-rose-700/50 hover:bg-rose-600/50 text-rose-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="trello">Public Trello Boards</button>
+                            <button class="dork-preset-btn bg-rose-700/50 hover:bg-rose-600/50 text-rose-200 text-sm font-medium py-2 px-4 rounded-lg transition" data-preset="s3">Open S3 Buckets</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dork Builder -->
+                    <div id="dork-builder-grid" class="grid md:grid-cols-2 gap-x-8 gap-y-6 border-t border-gray-700 pt-8">
+                        <!-- Column 1 -->
+                        <div class="space-y-6">
+                             <div>
+                                <label for="dork-keywords" class="block mb-2 text-sm font-medium text-gray-300">Keywords (use "quotes", OR, AND, -, *)</label>
+                                <input type="text" id="dork-keywords" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5" placeholder="“master card” | mastercard">
+                            </div>
+                            <div>
+                                <label for="dork-site" class="block mb-2 text-sm font-medium text-gray-300">site:</label>
+                                <input type="text" id="dork-site" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5" placeholder="example.com OR *.gov">
+                            </div>
+                             <div>
+                                <label for="dork-intext" class="block mb-2 text-sm font-medium text-gray-300">intext:</label>
+                                <input type="text" id="dork-intext" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5" placeholder='"confidential"'>
+                            </div>
+                        </div>
+                        <!-- Column 2 -->
+                        <div class="space-y-6">
+                            <div>
+                                <label for="dork-filetype" class="block mb-2 text-sm font-medium text-gray-300">filetype:</label>
+                                <select id="dork-filetype" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5">
+                                    <option value="">Any</option>
+                                    <optgroup label="Documents"><option value="pdf">pdf</option><option value="doc">doc</option><option value="docx">docx</option><option value="xls">xls</option><option value="xlsx">xlsx</option><option value="ppt">ppt</option><option value="pptx">pptx</option><option value="csv">csv</option><option value="txt">txt</option><option value="rtf">rtf</option><option value="odt">odt</option><option value="xml">xml</option><option value="klm">klm</option></optgroup>
+                                    <optgroup label="Database Files"><option value="sql">sql</option><option value="sqlite">sqlite</option><option value="pdb">pdb</option><option value="idb">idb</option><option value="cdb">cdb</option><option value="sis">sis</option><option value="odb">odb</option></optgroup>
+                                    <optgroup label="System / Internal"><option value="php">php</option><option value="env">env</option><option value="cfg">cfg</option><option value="conf">conf</option><option value="log">log</option><option value="inf">inf</option></optgroup>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="dork-inurl" class="block mb-2 text-sm font-medium text-gray-300">inurl:</label>
+                                <input type="text" id="dork-inurl" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5" placeholder="login">
+                            </div>
+                            <div>
+                                <label for="dork-intitle" class="block mb-2 text-sm font-medium text-gray-300">intitle:</label>
+                                <input type="text" id="dork-intitle" class="dork-input bg-gray-900 border border-gray-600 text-white text-sm rounded-lg focus:ring-sky-500 focus:border-sky-500 block w-full p-2.5" placeholder='"index of /"'>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <label for="generated-dork" class="block mb-2 text-sm font-medium text-gray-300">Generated Dork</label>
+                        <div class="relative">
+                            <input type="text" id="generated-dork" class="bg-gray-900 border border-gray-600 text-sky-400 text-sm rounded-lg block w-full p-2.5 pr-12" readonly>
+                            <button id="copy-dork-btn" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-white">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                     <div class="mt-8 text-center bg-gray-900/50 p-4 rounded-lg text-gray-400 text-sm">
+                        <strong>Pro Tip:</strong> Results can vary between search engines (Google, Bing, DuckDuckGo). Try your dorks on multiple platforms for the most comprehensive results.
+                     </div>
+                     <p class="mt-4 text-center text-gray-500 italic">For Educational Purposes Only. Respect privacy and legal boundaries.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPDATED OSINT Resources Section -->
+        <section id="resources" class="section">
+             <div class="container mx-auto px-6 py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">OSINT Tools & Resources</h2>
+                    <p class="mt-4 text-gray-400">A curated collection of links for various OSINT tasks.</p>
+                </div>
+                <div id="resources-accordion" class="space-y-4 max-w-4xl mx-auto">
+                    <!-- Accordion items will be dynamically inserted here -->
+                </div>
+                 <p class="mt-10 text-center text-gray-500 italic">Warning: The use of these tools may be subject to legal restrictions in your region. Always act ethically and responsibly.</p>
+            </div>
+        </section>
+        
+        <!-- Indian Data Breaches Section -->
+        <section id="breaches" class="section">
+             <div class="container mx-auto px-6 py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">Major Indian Data Breaches</h2>
+                    <p class="mt-4 text-gray-400">A historical overview of significant data exposure incidents.</p>
+                </div>
+                <div class="space-y-6 max-w-4xl mx-auto">
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-xl font-bold text-white">Air India (2021)</h3>
+                        <p class="text-gray-400 mt-2">Breach of passenger data including names, credit card details, and passport information, affecting roughly 4.5 million customers globally through a third-party vendor.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-xl font-bold text-white">Domino's India (2021)</h3>
+                        <p class="text-gray-400 mt-2">Alleged breach exposing order details, phone numbers, email addresses, and payment information of 18 crore customers, which later appeared on the dark web.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-xl font-bold text-white">BigBasket (2020)</h3>
+                        <p class="text-gray-400 mt-2">A data breach that reportedly affected over 2 crore users, with data including names, email IDs, password hashes, and addresses being sold online.</p>
+                    </div>
+                     <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-xl font-bold text-white">Kudankulam Nuclear Power Plant (2019)</h3>
+                        <p class="text-gray-400 mt-2">A malware attack that resulted in a data breach, initially denied but later confirmed, highlighting vulnerabilities in critical national infrastructure.</p>
+                    </div>
+                </div>
+                 <p class="mt-10 text-center text-gray-500 italic">This list is not exhaustive and serves as a reminder of the importance of robust cybersecurity measures.</p>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="section">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-white">OSINT Blog Series</h2>
+                    <p class="mt-4 text-gray-400">A deep dive into professional OSINT techniques and case studies.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Blog Post Cards -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700"><p class="text-sm text-sky-400">Week 4</p><h3 class="text-xl font-bold mt-2">The Analyst Mindset</h3><p class="text-gray-400 mt-2">Beyond tools: How to think and report like a professional OSINT analyst.</p><p class="mt-4 text-gray-500 font-bold">Coming Soon</p></div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700"><p class="text-sm text-sky-400">Week 5</p><h3 class="text-xl font-bold mt-2">Case Study Pt. 1: Initial Signals</h3><p class="text-gray-400 mt-2">A fictional investigation into a corporate conflict of interest.</p><p class="mt-4 text-gray-500 font-bold">Coming Soon</p></div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700"><p class="text-sm text-sky-400">Week 6</p><h3 class="text-xl font-bold mt-2">Case Study Pt. 2: The Full Picture</h3><p class="text-gray-400 mt-2">Connecting the dots to build an irrefutable, evidence-based case.</p><p class="mt-4 text-gray-500 font-bold">Coming Soon</p></div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700"><p class="text-sm text-sky-400">Week 7</p><h3 class="text-xl font-bold mt-2">The Personal Privacy Audit</h3><p class="text-gray-400 mt-2">An expert's guide to auditing and hardening your digital footprint.</p><p class="mt-4 text-gray-500 font-bold">Coming Soon</p></div>
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700"><p class="text-sm text-sky-400">Week 8</p><h3 class="text-xl font-bold mt-2">The Ethical & Legal Briefing</h3><p class="text-gray-400 mt-2">A guide to the IT Act and global ethics for OSINT professionals.</p><p class="mt-4 text-gray-500 font-bold">Coming Soon</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="border-t border-gray-800 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; 2025 OSINT.pro. All rights reserved.</p>
+            <p class="text-sm mt-2">This website and its content are for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- OSINT Resources Data (Comprehensive) ---
+        const osintResources = {
+            "Username Search": [{ name: "Namechk", url: "https://namechk.com/" }, { name: "WhatsMyName", url: "https://whatsmyname.app/" }, { name: "Sherlock", url: "https://github.com/sherlock-project/sherlock" }],
+            "Email Search": [{ name: "Hunter.io", url: "https://hunter.io/" }, { name: "Have I Been Pwned", url: "https://haveibeenpwned.com/" }, { name: "Epieos", url: "https://epieos.com/" }, { name: "EmailHippo", url: "https://tools.emailhippo.com/" }],
+            "Phone Number": [{ name: "Truecaller", url: "https://www.truecaller.com/" }, { name: "Twilio Lookup", url: "https://www.twilio.com/lookup" }, { name: "NumVerify", url: "https://numverify.com/" }],
+            "Indian Gov Records": [{ name: "Voter ID Search", url: "https://electoralsearch.in/" }, { name: "Driving License Status", url: "https://parivahan.gov.in/parivahan//en/content/driving-licence-status" }, { name: "Land Records (National)", url: "https://dolr.gov.in/state-land-records" }, { name: "Indian Kanoon", url: "https://indiankanoon.org/" }],
+            "Vehicle Information": [{ name: "Vahan Search", url: "https://vahan.parivahan.gov.in/nrservices/faces/user/searchstatus.xhtml" }],
+            "Domain & IP": [{ name: "Who.is", url: "https://who.is/" }, { name: "Shodan", url: "https://www.shodan.io/" }, { name: "Censys", url: "https://search.censys.io/" }, { name: "ViewDNS.info", url: "https://viewdns.info/" }],
+            "Social Media Search": [{ name: "Social Searcher", url: "https://www.social-searcher.com/" }, { name: "TweetDeck", url: "https://tweetdeck.twitter.com/" }],
+            "Maps & Imagery": [{ name: "Google Earth", url: "https://www.google.com/earth/" }, { name: "Yandex Maps", url: "https://yandex.com/maps" }, { name: "Sentinel Hub", url: "https://www.sentinel-hub.com/" }],
+            "Business & Financial": [{ name: "Zauba Corp", url: "https://www.zaubacorp.com/" }, { name: "National Company Law Tribunal", url: "https://nclt.gov.in/" }, { name: "OpenCorporates", url: "https://opencorporates.com/" }]
+        };
+
+        // --- Navigation Logic ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function showSection(targetId) {
+            sections.forEach(section => {
+                section.classList.toggle('active', section.id === targetId);
+            });
+            window.scrollTo(0, 0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                showSection(targetId);
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Interactive Dorking Tool Logic ---
+        const dorkInputs = document.querySelectorAll('.dork-input');
+        const generatedDorkInput = document.getElementById('generated-dork');
+        const copyDorkBtn = document.getElementById('copy-dork-btn');
+        const presetButtons = document.querySelectorAll('.dork-preset-btn');
+
+        const presets = {
+            login: { site: '', inurl: 'login OR signin OR admin', intitle: 'Login', filetype: '', intext: '', keywords: '' },
+            dir: { site: '', inurl: '', intitle: '"index of /"', filetype: '', intext: '', keywords: 'backup OR db_backup' },
+            files: { site: '', inurl: '', intitle: '', filetype: 'pdf', intext: '"confidential" OR "internal use only"', keywords: '' },
+            db: { site: '', inurl: '', intitle: '', filetype: 'sql', intext: '"database dump" OR "mysql dump"', keywords: '' },
+            logs: { site: '', inurl: '', intitle: '', filetype: 'log', intext: 'error OR warning', keywords: '' },
+            linkedin: { site: 'linkedin.com/in', inurl: '', intitle: '', filetype: '', intext: '"gmail.com"', keywords: '"Company Name"' },
+            github: { site: 'github.com', inurl: '', intitle: '', filetype: '', intext: '', keywords: '"filename:secrets.yml" OR "filename:config.js"' },
+            trello: { site: 'trello.com', inurl: '', intitle: '', filetype: '', intext: '', keywords: '"Company Name" "public"' },
+            s3: { site: 's3.amazonaws.com', inurl: '', intitle: '', filetype: '', intext: '', keywords: '"Company Name"' }
+        };
+
+        function loadPreset(presetName) {
+            const preset = presets[presetName];
+            if (!preset) return;
+            const allInputs = ['site', 'inurl', 'filetype', 'intitle', 'intext', 'keywords'];
+            allInputs.forEach(key => {
+                 const input = document.getElementById(`dork-${key}`);
+                 if (input) { input.value = preset[key] || ''; }
+            });
+            generateDork();
+        }
+
+        presetButtons.forEach(button => {
+            button.addEventListener('click', () => { loadPreset(button.dataset.preset); });
+        });
+
+        function generateDork() {
+            const parts = [];
+            const operatorMap = {'dork-site': 'site', 'dork-inurl': 'inurl', 'dork-filetype': 'filetype', 'dork-intitle': 'intitle', 'dork-intext': 'intext'};
+            const keywords = document.getElementById('dork-keywords').value.trim();
+            if (keywords) { parts.push(keywords); }
+            for (const id in operatorMap) {
+                const input = document.getElementById(id);
+                const value = input.value.trim();
+                if (value) { parts.push(`${operatorMap[id]}:${value}`); }
+            }
+            generatedDorkInput.value = parts.join(' ');
+        }
+        
+        dorkInputs.forEach(input => input.addEventListener('input', generateDork));
+        
+        copyDorkBtn.addEventListener('click', () => {
+            generatedDorkInput.select();
+            document.execCommand('copy');
+            copyDorkBtn.innerHTML = `<svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            setTimeout(() => {
+                copyDorkBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>`;
+            }, 2000);
+        });
+        
+        // --- Populate OSINT Resources with Accordion ---
+        function populateResources() {
+            const container = document.getElementById('resources-accordion');
+            if (!container) return;
+            
+            for (const category in osintResources) {
+                const links = osintResources[category];
+                let linksHtml = links.map(link => `
+                    <a href="${link.url}" target="_blank" class="block bg-gray-900 p-3 rounded-md hover:bg-gray-700 transition text-sm text-gray-300">${link.name}</a>
+                `).join('');
+
+                const accordionItem = document.createElement('div');
+                accordionItem.className = 'bg-gray-800 border border-gray-700 rounded-lg';
+                accordionItem.innerHTML = `
+                    <button class="accordion-button w-full flex justify-between items-center text-left p-4">
+                        <h3 class="text-xl font-bold text-sky-400">${category}</h3>
+                        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-4 border-t border-gray-700 space-y-3">${linksHtml}</div>
+                    </div>
+                `;
+                container.appendChild(accordionItem);
+            }
+            
+            // Add event listeners for the accordion
+            container.querySelectorAll('.accordion-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    button.classList.toggle('open');
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+        }
+
+        // Initial setup
+        populateResources();
+        generateDork();
+        showSection('home');
+    </script>
+</body>
+</html>
